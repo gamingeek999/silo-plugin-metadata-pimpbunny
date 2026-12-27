@@ -1,0 +1,57 @@
+{
+  "plugins": [
+    {
+      "binaries": {
+        "linux/amd64": {
+          "checksum": "e81d38b5776d628a7e8bd63da0f761e16a950dee69a04761c77ba574c6ef44e5",
+          "url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny/releases/download/v0.1.0/silo-plugin-metadata-pimpbunny-linux-amd64"
+        },
+        "linux/arm64": {
+          "checksum": "b5902966beb5cfd456993e09538b2c700908139f9addc4584b8aa5e8df026119",
+          "url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny/releases/download/v0.1.0/silo-plugin-metadata-pimpbunny-linux-arm64"
+        }
+      },
+      "manifest": {
+        "capabilities": [
+          {
+            "description": "Title and performer for files named `... PimpBunny.mp4`, read from the file name because PimpBunny blocks automated access. When Pornhub lists a video with the same title, its date, length, categories and picture are added.",
+            "display_name": "PimpBunny Metadata",
+            "id": "pimpbunny",
+            "metadata": {
+              "default_enabled": false,
+              "default_priority": {
+                "movie": 2
+              }
+            },
+            "type": "metadata_provider.v1"
+          }
+        ],
+        "global_config_schema": [],
+        "plugin_id": "local.pimpbunny",
+        "presentation": {
+          "description_markdown": "Title and performer for files named `... PimpBunny.mp4`, read from the file name because PimpBunny blocks automated access. When Pornhub lists a video with the same title, its date, length, categories and picture are added.",
+          "display_name": "PimpBunny Metadata",
+          "publisher_name": "gamingeek999",
+          "publisher_url": "https://github.com/gamingeek999",
+          "setup_markdown": "Turn it on in the library's movie provider chain, and turn TMDB, TVDB and other general providers off there: if one of them returns anything, Silo ignores this plugin's results.",
+          "source_url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny",
+          "summary": "Tidies PimpBunny file names into metadata."
+        },
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "arch": "amd64",
+            "os": "linux"
+          },
+          {
+            "arch": "arm64",
+            "os": "linux"
+          }
+        ],
+        "version": "0.1.0"
+      },
+      "repo_url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny",
+      "tag": "v0.1.0"
+    }
+  ]
+}
