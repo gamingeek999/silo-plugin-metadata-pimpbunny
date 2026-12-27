@@ -45,7 +45,7 @@ func Test(t *testing.T) {
 	if got := performer("/v/PB/A Title Without A Folder PimpBunny.mp4"); got != "" {
 		t.Errorf("library folder taken for %q", got)
 	}
-	if _, err := manifest.LoadWithChecksum(manifestJSON, "0.1.0"); err != nil {
+	if _, err := manifest.LoadWithChecksum(manifestJSON, "0.1.1"); err != nil {
 		t.Error(err)
 	}
 }
