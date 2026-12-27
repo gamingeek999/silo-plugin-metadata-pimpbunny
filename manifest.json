@@ -1,0 +1,40 @@
+{
+  "plugin_id": "local.pimpbunny",
+  "version": "0.1.0",
+  "checksum": "__CHECKSUM__",
+  "silo_api_version": "v1",
+  "presentation": {
+    "display_name": "PimpBunny Metadata",
+    "summary": "Tidies PimpBunny file names into metadata.",
+    "description_markdown": "Title and performer for files named `... PimpBunny.mp4`, read from the file name because PimpBunny blocks automated access. When Pornhub lists a video with the same title, its date, length, categories and picture are added.",
+    "setup_markdown": "Turn it on in the library's movie provider chain, and turn TMDB, TVDB and other general providers off there: if one of them returns anything, Silo ignores this plugin's results.",
+    "source_url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny",
+    "publisher_name": "gamingeek999",
+    "publisher_url": "https://github.com/gamingeek999"
+  },
+  "supported_platforms": [
+    {
+      "os": "linux",
+      "arch": "amd64"
+    },
+    {
+      "os": "linux",
+      "arch": "arm64"
+    }
+  ],
+  "capabilities": [
+    {
+      "type": "metadata_provider.v1",
+      "id": "pimpbunny",
+      "display_name": "PimpBunny Metadata",
+      "description": "Title and performer for files named `... PimpBunny.mp4`, read from the file name because PimpBunny blocks automated access. When Pornhub lists a video with the same title, its date, length, categories and picture are added.",
+      "metadata": {
+        "default_priority": {
+          "movie": 2
+        },
+        "default_enabled": false
+      }
+    }
+  ],
+  "global_config_schema": []
+}
