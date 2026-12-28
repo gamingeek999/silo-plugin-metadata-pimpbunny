@@ -6,6 +6,9 @@ or key is needed.
 The site turns away automated requests and the plugin does not try to get around that. Where Pornhub has a
 video with the same title, its date, length, tags and picture are used; otherwise there is no picture.
 
+A file without "PimpBunny" in its name is never matched by itself. In Silo's Match dialog the plugin still
+offers its title, marked "(PimpBunny)", for any search.
+
 ## Install
 
 1. In Silo's admin plugin page, add this repository:

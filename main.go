@@ -29,6 +29,8 @@ func main() {
 	})
 }
 
+const byHand = " (PimpBunny)"
+
 type backend struct{ api *pornhub.Client }
 
 // An ID is the title, after the Pornhub ID if there is one: "649b7f5a844cd|Title".
@@ -44,8 +46,16 @@ func (b backend) film(v *pornhub.Video, title string) *provider.Film {
 
 func (b backend) Find(ctx context.Context, name string) (*provider.Film, []*provider.Film, error) {
 	n := names.Parse(name)
-	if !n.PimpBunny || n.Title == "" {
+	if n.Title == "" {
 		return nil, nil, nil
+	}
+	if !n.PimpBunny {
+		// Nothing says this is from PimpBunny, but someone matching by hand may
+		// know it is. The addition keeps the title from being an exact one, so
+		// that Silo never picks this by itself or takes it for a rival.
+		f := b.film(nil, n.Title)
+		f.Title += byHand
+		return nil, []*provider.Film{f}, nil
 	}
 	v, found, err := b.api.Find(ctx, names.Name{Title: n.Title, Source: n.Source})
 	if err != nil {

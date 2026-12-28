@@ -39,13 +39,19 @@ func Test(t *testing.T) {
 			t.Fatalf("%s: %v %v", query, m, err)
 		}
 	}
-	if r, _ := s.Search(context.Background(), &pluginv1.SearchMetadataRequest{Query: "A Long Day Out In Town", ItemType: "movie"}); len(r.Results) != 0 {
-		t.Error("answered for a file from elsewhere")
+	// Without the marker it is an offer for the Match dialog, never the match.
+	r, err := s.Search(context.Background(), &pluginv1.SearchMetadataRequest{Query: "A Long Day Out In Town", ItemType: "movie"})
+	if err != nil || len(r.Results) != 1 || r.Results[0].Title != "A Long Day Out In Town (PimpBunny)" || len(r.Results[0].TitleAliases) != 0 {
+		t.Fatalf("%v %v", r, err)
+	}
+	m, err := s.GetMetadata(context.Background(), &pluginv1.GetMetadataRequest{ProviderId: r.Results[0].ProviderId, ItemType: "movie"})
+	if err != nil || m.Item.Title != "A Long Day Out In Town" {
+		t.Fatalf("%v %v", m, err)
 	}
 	if got := performer("/v/PB/A Title Without A Folder PimpBunny.mp4"); got != "" {
 		t.Errorf("library folder taken for %q", got)
 	}
-	if _, err := manifest.LoadWithChecksum(manifestJSON, "0.1.1"); err != nil {
+	if _, err := manifest.LoadWithChecksum(manifestJSON, "0.1.2"); err != nil {
 		t.Error(err)
 	}
 }
