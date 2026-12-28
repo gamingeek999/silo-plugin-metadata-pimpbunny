@@ -3,12 +3,12 @@
     {
       "binaries": {
         "linux/amd64": {
-          "checksum": "b7f8e0e89925d67bc927f6a9d4cf3e257e471cd9fcebca834ace05e06431b404",
-          "url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny/releases/download/v0.1.1/silo-plugin-metadata-pimpbunny-linux-amd64"
+          "checksum": "7a9c8219e20c230711a1e3885b4a8de823d8fd858d5138912ef35ef868e54a8e",
+          "url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny/releases/download/v0.1.2/silo-plugin-metadata-pimpbunny-linux-amd64"
         },
         "linux/arm64": {
-          "checksum": "10a74f9afbde48860481a52aeb290fd6c842a62fbaa487f18191bcada1c87eed",
-          "url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny/releases/download/v0.1.1/silo-plugin-metadata-pimpbunny-linux-arm64"
+          "checksum": "e73e5842e15dc6ad851a417aec9a425cb6bf15be0497a8e45d9a958dd20f429a",
+          "url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny/releases/download/v0.1.2/silo-plugin-metadata-pimpbunny-linux-arm64"
         }
       },
       "manifest": {
@@ -48,10 +48,10 @@
             "os": "linux"
           }
         ],
-        "version": "0.1.1"
+        "version": "0.1.2"
       },
       "repo_url": "https://github.com/gamingeek999/silo-plugin-metadata-pimpbunny",
-      "tag": "v0.1.1"
+      "tag": "v0.1.2"
     }
   ]
 }
